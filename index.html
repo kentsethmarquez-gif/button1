@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Light Toggle with Effects</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s ease;
+    }
+
+    button {
+      width: 250px;
+      height: 120px;
+      font-size: 36px;
+      font-weight: bold;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      color: white;
+      transition: background-color 0.3s, transform 0.1s, box-shadow 0.1s;
+    }
+
+    .on {
+      background-color: green;
+    }
+
+    .off {
+      background-color: red;
+    }
+
+    button:active {
+      transform: scale(0.95);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <button id="lightBtn" class="off">OFF</button>
+
+  <!-- Sounds -->
+  <audio id="soundOn" src="on.mp3"></audio>
+  <audio id="soundOff" src="off.mp3"></audio>
+
+  <script>
+    const button = document.getElementById('lightBtn');
+    const soundOn = document.getElementById('soundOn');
+    const soundOff = document.getElementById('soundOff');
+    let isLightOn = false;
+
+    button.addEventListener('click', () => {
+      // Haptic Feedback (mobile)
+      if (navigator.vibrate) {
+        navigator.vibrate(50);
+      }
+
+      isLightOn = !isLightOn;
+
+      if (isLightOn) {
+        button.classList.remove('off');
+        button.classList.add('on');
+        button.textContent = 'ON';
+        document.body.style.backgroundColor = 'white';
+
+        soundOff.pause();
+        soundOff.currentTime = 0;
+        soundOn.currentTime = 0;
+        soundOn.play();
+      } else {
+        button.classList.remove('on');
+        button.classList.add('off');
+        button.textContent = 'OFF';
+        document.body.style.backgroundColor = 'black';
+
+        soundOn.pause();
+        soundOn.currentTime = 0;
+        soundOff.currentTime = 0;
+        soundOff.play();
+      }
+    });
+  </script>
+
+</body>
+</html>
